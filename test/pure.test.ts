@@ -114,6 +114,25 @@ describe('split and join argv', () => {
       ]
     `);
   });
+
+  it('supports 320k bitrate for split with effects and normalized join', () => {
+    const splitArgs = buildSplitArgs(
+      'song.mp3',
+      'out.mp3',
+      { start: 0, end: 15 },
+      {
+        eqPreset: 'pop',
+        fadeInSec: 0,
+        fadeOutSec: 0,
+        speed: 1,
+        bitrate: '320k',
+      }
+    );
+    expect(splitArgs.slice(-3)).toEqual(['-b:a', '320k', 'out.mp3']);
+
+    const joinArgs = buildJoinNormalizeArgs(['a.mp3', 'b.mp3'], 1, 'merged.mp3', '320k');
+    expect(joinArgs.slice(-3)).toEqual(['-b:a', '320k', 'merged.mp3']);
+  });
 });
 
 describe('parsers', () => {

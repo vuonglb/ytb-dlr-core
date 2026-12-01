@@ -21,6 +21,7 @@ export { histogramFromPcm } from './pcm/histogram.js';
 export { segmentsFromMinEnergyPcm } from './pcm/minEnergy.js';
 export type { AudioBytes, AudioRuntime } from './runtime.js';
 export type {
+  AudioBitrate,
   AudioEffectsOptions,
   AudioFileInfo,
   ConflictMode,

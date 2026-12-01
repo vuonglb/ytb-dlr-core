@@ -57,6 +57,7 @@ export type EqPreset =
 
 export type VolumeMode = 'normal' | 'boost-low' | 'boost-high' | 'soft' | 'normalize';
 export type VoiceFilterMode = 'none' | 'denoise' | 'karaoke' | 'radio' | 'underwater';
+export type AudioBitrate = '128k' | '192k' | '320k';
 
 export interface AudioEffectsOptions {
   eqPreset: EqPreset;
@@ -65,6 +66,7 @@ export interface AudioEffectsOptions {
   speed: number;
   volumeMode?: VolumeMode;
   voiceFilter?: VoiceFilterMode;
+  bitrate?: AudioBitrate;
 }
 
 export interface SplitSegmentInput {
@@ -85,4 +87,5 @@ export interface JoinMp3Request {
   outputFileName: string;
   mode: 'fast' | 'normalize';
   gapSeconds: number;
+  bitrate?: AudioBitrate;
 }

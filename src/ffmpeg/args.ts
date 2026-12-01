@@ -1,5 +1,12 @@
 import { EQ_FREQUENCIES, EQ_PRESET_GAINS } from '../eq.js';
-import type { AudioEffectsOptions } from '../types.js';
+import type { AudioBitrate, AudioEffectsOptions } from '../types.js';
+
+function resolveBitrate(bitrate?: AudioBitrate): AudioBitrate {
+  if (bitrate === '128k' || bitrate === '192k' || bitrate === '320k') {
+    return bitrate;
+  }
+  return '192k';
+}
 
 export function buildSplitArgs(
   inputPath: string,
@@ -110,7 +117,7 @@ export function buildSplitArgs(
     '-c:a',
     'libmp3lame',
     '-b:a',
-    '192k',
+    resolveBitrate(effects?.bitrate),
     outputPath,
   ];
 }
@@ -180,7 +187,8 @@ export function buildJoinFastArgs(listFile: string, outputPath: string): string[
 export function buildJoinNormalizeArgs(
   filePaths: string[],
   gapSeconds: number,
-  outputPath: string
+  outputPath: string,
+  bitrate?: AudioBitrate
 ): string[] {
   const gap = Math.max(0, Number(gapSeconds) || 0);
   const args: string[] = ['-hide_banner', '-y'];
@@ -211,7 +219,7 @@ export function buildJoinNormalizeArgs(
     '-c:a',
     'libmp3lame',
     '-b:a',
-    '192k',
+    resolveBitrate(bitrate),
     outputPath
   );
   return args;
